@@ -22,9 +22,9 @@ public class LottoController {
         outputView.printPurchasedLottos(lottoTickets);
 
         WinningNumbers winningNumbers = inputFacade.readWinningNumbers();
-        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers);
+        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers, money);
 
         outputView.printStatistics(statistics);
-        outputView.printProfitRate(statistics.calculateProfitRate(money));
+        outputView.printProfitRate(statistics.getProfitRate());
     }
 }

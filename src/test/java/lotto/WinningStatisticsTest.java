@@ -23,8 +23,9 @@ class WinningStatisticsTest {
                 new Lotto(List.of(1, 2, 3, 4, 10, 11)) // 4등
         );
         LottoTickets lottoTickets = new LottoTickets(tickets);
+        Money purchaseAmount = new Money(4000);
 
-        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers);
+        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers, purchaseAmount);
 
         assertThat(statistics.getCount(Rank.FIRST)).isEqualTo(1);
         assertThat(statistics.getCount(Rank.SECOND)).isEqualTo(1);
@@ -43,8 +44,9 @@ class WinningStatisticsTest {
                 new Lotto(List.of(1, 2, 3, 4, 10, 11)) // 4등 (50,000원)
         );
         LottoTickets lottoTickets = new LottoTickets(tickets);
+        Money purchaseAmount = new Money(2000);
 
-        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers);
+        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers, purchaseAmount);
 
         assertThat(statistics.getTotalPrize()).isEqualTo(1_550_000);
     }
@@ -61,9 +63,8 @@ class WinningStatisticsTest {
         LottoTickets lottoTickets = new LottoTickets(tickets);
         Money purchaseAmount = new Money(8000);  // 8,000원 구입
 
-        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers);
+        WinningStatistics statistics = new WinningStatistics(lottoTickets, winningNumbers, purchaseAmount);
 
-        double profitRate = statistics.calculateProfitRate(purchaseAmount);
-        assertThat(profitRate).isEqualTo(18750.0);  // 1,500,000 / 8,000 * 100
+        assertThat(statistics.getProfitRate()).isEqualTo(18750.0);  // 1,500,000 / 8,000 * 100
     }
 }

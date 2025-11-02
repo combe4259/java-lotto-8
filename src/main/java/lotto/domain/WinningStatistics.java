@@ -6,11 +6,13 @@ import java.util.Map;
 
 public class WinningStatistics {
     private final Map<Rank, Integer> statistics;
+    private final double profitRate;
 
-    public WinningStatistics(LottoTickets lottoTickets, WinningNumbers winningNumbers) {
+    public WinningStatistics(LottoTickets lottoTickets, WinningNumbers winningNumbers, Money purchaseAmount) {
         this.statistics = new EnumMap<>(Rank.class);
         initializeStatistics();
         calculateStatistics(lottoTickets, winningNumbers);
+        this.profitRate = calculateProfitRate(purchaseAmount);
     }
 
     private void initializeStatistics() {
@@ -39,7 +41,11 @@ public class WinningStatistics {
         return totalPrize;
     }
 
-    public double calculateProfitRate(Money purchaseAmount) {
+    public double getProfitRate() {
+        return profitRate;
+    }
+
+    private double calculateProfitRate(Money purchaseAmount) {
         long totalPrize = getTotalPrize();
         return (double) totalPrize / purchaseAmount.getAmount() * 100;
     }
